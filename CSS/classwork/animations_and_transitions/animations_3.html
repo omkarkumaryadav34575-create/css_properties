@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Transitions & Animations Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    color: #fff;
+    min-height: 100vh;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    animation: slideDown 1s ease-out;
+  }
+
+  .subtitle {
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out 0.5s forwards;
+  }
+
+  h2 {
+    margin: 40px 0 20px;
+    font-size: 1.3rem;
+    color: #a5b4fc;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ===== TRANSITIONS (triggered by hover) ===== */
+
+  /* 1. Button: colour, scale and shadow change smoothly */
+  .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #6366f1;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn:hover {
+    background: #ec4899;
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.5);
+  }
+
+  /* 2. Box: rotates, changes shape and colour on hover */
+  .transition-box {
+    width: 100px;
+    height: 100px;
+    background: #22d3ee;
+    border-radius: 8px;
+    transition: transform 0.6s ease-in-out, border-radius 0.6s, background 0.6s;
+  }
+  .transition-box:hover {
+    transform: rotate(180deg);
+    border-radius: 50%;
+    background: #facc15;
+  }
+
+  /* 3. Card: lifts up and the width of the underline grows */
+  .card {
+    width: 200px;
+    padding: 25px 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: transform 0.4s ease, background 0.4s ease;
+  }
+  .card:hover {
+    transform: translateY(-12px);
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .card .line {
+    height: 3px;
+    width: 20%;
+    margin: 12px auto 0;
+    background: #f472b6;
+    transition: width 0.5s ease;
+  }
+  .card:hover .line { width: 80%; }
+
+  /* ===== ANIMATIONS (@keyframes, run automatically) ===== */
+
+  /* 4. Bouncing ball */
+  .ball {
+    width: 60px;
+    height: 60px;
+    background: #f97316;
+    border-radius: 50%;
+    animation: bounce 1s ease-in-out infinite;
+  }
+
+  /* 5. Spinning loader */
+  .loader {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #34d399;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  /* 6. Pulsing circle */
+  .pulse {
+    width: 70px;
+    height: 70px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  /* 7. Colour-changing, moving box */
+  .mover {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    animation: moveColor 4s ease-in-out infinite alternate;
+  }
+  .track {
+    width: 300px;
+    height: 70px;
+    position: relative;
+  }
+  .track .mover { position: absolute; left: 0; }
+
+  /* 8. Typing text effect */
+  .typing {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #fff;
+    font-size: 1.2rem;
+    width: 0;
+    animation: typing 3s steps(24) infinite alternate, blink 0.7s step-end infinite;
+  }
+
+  /* ===== KEYFRAMES ===== */
+  @keyframes slideDown {
+    from { transform: translateY(-60px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-60px); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%      { transform: scale(1.4); opacity: 0.5; }
+  }
+
+  @keyframes moveColor {
+    0%   { left: 0;     background: #8b5cf6; transform: rotate(0deg); }
+    50%  { left: 115px; background: #10b981; transform: rotate(180deg); }
+    100% { left: 230px; background: #f59e0b; transform: rotate(360deg); }
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to   { width: 24ch; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+</style>
+</head>
+<body>
+
+  <h1>CSS Transitions &amp; Animations</h1>
+  <p class="subtitle">Hover over the items in the first section. The second section runs on its own.</p>
+
+  <h2>Transitions (hover to trigger)</h2>
+  <div class="row">
+    <button class="btn">Hover Me</button>
+    <div class="transition-box"></div>
+    <div class="card">
+      Lift Card
+      <div class="line"></div>
+    </div>
+  </div>
+
+  <h2>Animations (@keyframes)</h2>
+  <div class="row">
+    <div class="ball"></div>
+    <div class="loader"></div>
+    <div class="pulse"></div>
+    <div class="track"><div class="mover"></div></div>
+  </div>
+
+  <h2>Typing Effect</h2>
+  <div class="typing">Learning CSS is fun!</div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+
+.container {
+  display:flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 343px;
+  gap: 100px;
+
+  background-color: rgb(62, 101, 190);
+  
+  padding: 10px;
+  align-content: start;
+}
+
+.container div {
+  background-color: #dbe120;
+  padding: 20px;
+  height: 40px;
+  width: 40px;
+  font-size: 20px;
+}

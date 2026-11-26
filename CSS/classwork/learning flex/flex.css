@@ -7,8 +7,8 @@ body {
   display: flex;
   background-color: rgb(62, 101, 190);
   flex-direction: row;
+  align-items: flex-start;
   gap: 100px;
-
   height: 100vh;
 }
 
